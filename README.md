@@ -22,39 +22,6 @@ npm run dev
 
 Buka [http://localhost:3000](http://localhost:3000) di browser.
 
-## Project Structure
-
-```
-├── app/                    # Next.js app directory
-│   ├── layout.tsx         # Root layout
-│   ├── page.tsx           # Main page
-│   └── globals.css        # Global styles
-│
-├── components/            # React components
-│   ├── skin-analyzer-form.tsx     # Main form input
-│   ├── analysis-results.tsx        # Results display
-│   ├── concerns-grid.tsx           # Concerns grid
-│   ├── conflict-warnings.tsx       # Warnings display
-│   ├── header.tsx                  # Header component
-│   ├── skin-type-card.tsx          # Skin type card
-│   ├── theme-provider.tsx          # Theme context
-│   └── ui/                         # Shadcn UI components
-│
-├── lib/                   # Core logic
-│   ├── nlp-engine.ts      # NLP processing engine (10 functions)
-│   ├── skin-analyzer.ts   # Skin analysis knowledge base
-│   ├── nlp-examples.ts    # Usage examples
-│   ├── nlp-tests.ts       # Test suite
-│   └── utils.ts           # Utility functions
-│
-├── hooks/                 # React hooks
-│   ├── use-mobile.ts      # Mobile detection
-│   └── use-toast.ts       # Toast notifications
-│
-├── public/                # Static assets
-└── styles/                # Global styles
-```
-
 ## Features
 
 ### NLP Engine (lib/nlp-engine.ts)
@@ -98,7 +65,6 @@ analyzeTextComprehensively(text: string): TextAnalysis
 
 // Plus 3 more utility functions
 ```
-
 
 ## Technologies
 
