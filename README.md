@@ -99,49 +99,6 @@ analyzeTextComprehensively(text: string): TextAnalysis
 // Plus 3 more utility functions
 ```
 
-## API Response
-
-```typescript
-{
-  skinType: "oily" | "dry" | "combination" | "sensitive",
-  concerns: ["acne", "hydration"],
-  recommendations: {
-    [concern]: {
-      ingredients: string[],
-      explanation: string
-    }
-  },
-  conflictWarnings: string[],
-  confidenceScore: 0.85,
-  textAnalysis: {
-    language: "en" | "id" | "mixed",
-    sentiment: "positive" | "negative" | "neutral",
-    keywords: { [keyword]: number },
-    intensityScore: 0.7
-  },
-  skinTypeMatches: {
-    [skinType]: number
-  }
-}
-```
-
-## Development
-
-### Build for Production
-```bash
-pnpm build
-```
-
-### Run Tests
-```bash
-# NLP engine tests
-import { runNLPTests } from './lib/nlp-tests'
-runNLPTests()
-
-# Usage examples
-import { examples } from './lib/nlp-examples'
-examples.forEach(example => console.log(example))
-```
 
 ## Technologies
 
@@ -152,28 +109,3 @@ examples.forEach(example => console.log(example))
 - **Package Manager**: pnpm
 - **NLP**: Pure TypeScript (no external ML libraries)
 
-## Configuration Files
-
-- `tsconfig.json` - TypeScript configuration
-- `next.config.mjs` - Next.js configuration
-- `postcss.config.mjs` - PostCSS configuration
-- `components.json` - Shadcn CLI configuration
-- `pnpm-lock.yaml` - Dependency lock file
-
-## Installation from Lock File
-
-```bash
-# Using pnpm (recommended)
-pnpm install --frozen-lockfile
-
-# Or install fresh
-pnpm install
-```
-
-## License
-
-MIT
-
-## Author
-
-Built with 💙 for better skin health decisions.
