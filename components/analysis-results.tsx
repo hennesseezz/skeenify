@@ -1,0 +1,53 @@
+"use client"
+
+import SkinTypeCard from "./skin-type-card"
+import ConcernsGrid from "./concerns-grid"
+import ConflictWarnings from "./conflict-warnings"
+
+interface ResultsProps {
+  data: {
+    skinType: string | null
+    concerns: string[]
+    allIngredients: string[]
+    warnings: string[]
+    userInput: string
+  }
+}
+
+export default function AnalysisResults({ data }: ResultsProps) {
+  return (
+    <div className="space-y-8 fade-in">
+      <div className="rounded-2xl border border-border/50 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl p-8 sm:p-10 glow-effect">
+        <div className="mb-8">
+          <h2 className="text-3xl font-light text-foreground mb-2">Your Analysis Results</h2>
+          <p className="text-sm text-muted-foreground">Based on your skin description</p>
+        </div>
+
+        {data.skinType && <SkinTypeCard skinType={data.skinType} />}
+
+        {data.concerns.length > 0 && <ConcernsGrid concerns={data.concerns} />}
+
+        {data.concerns.length === 0 && data.skinType && (
+          <div className="rounded-xl bg-accent/10 border border-accent/30 p-5 scale-in">
+            <p className="text-sm text-foreground/80 flex items-start gap-3">
+              <span className="text-lg flex-shrink-0">✓</span>
+              <span>
+                No specific concerns detected. Focus on maintenance: gentle cleanser, moisturizer, and SPF 30+ daily.
+              </span>
+            </p>
+          </div>
+        )}
+
+        {data.warnings.length > 0 && <ConflictWarnings warnings={data.warnings} />}
+
+        {!data.skinType && data.concerns.length === 0 && (
+          <div className="text-center py-8">
+            <p className="text-muted-foreground">
+              Could not detect specific skin type. Try providing more details about your skin condition.
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
