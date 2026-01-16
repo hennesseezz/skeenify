@@ -1,7 +1,11 @@
-import { knowledgeBase } from "@/lib/skin-analyzer"
+import { knowledgeBase } from "@/lib/nlp-engine"
+import { ingredientToSlug } from "@/lib/ingredients-database"
+import Link from "next/link"
 
 interface ConcernsGridProps {
   concerns: string[]
+  confidences?: Record<string, number>
+  severities?: Record<string, string>
 }
 
 const concernEmojis: Record<string, string> = {
@@ -10,9 +14,16 @@ const concernEmojis: Record<string, string> = {
   pigmentation: "🎨",
   redness: "🌡️",
   hydration: "💧",
+  texture: "🔲"
 }
 
-export default function ConcernsGrid({ concerns }: ConcernsGridProps) {
+const severityColors: Record<string, string> = {
+  mild: "bg-green-500/10 text-green-700 dark:text-green-400 border-green-500/20",
+  moderate: "bg-yellow-500/10 text-yellow-700 dark:text-yellow-400 border-yellow-500/20",
+  severe: "bg-red-500/10 text-red-700 dark:text-red-400 border-red-500/20"
+}
+
+export default function ConcernsGrid({ concerns, confidences, severities }: ConcernsGridProps) {
   return (
     <div className="space-y-6">
       <div>
@@ -24,6 +35,8 @@ export default function ConcernsGrid({ concerns }: ConcernsGridProps) {
         {concerns.map((concern, idx) => {
           const ingredients = (knowledgeBase.concerns as any)[concern].ingredients
           const emoji = concernEmojis[concern] || "✨"
+          const confidence = confidences?.[concern]
+          const severity = severities?.[concern] || "mild"
 
           return (
             <div
@@ -33,18 +46,35 @@ export default function ConcernsGrid({ concerns }: ConcernsGridProps) {
                 animationDelay: `${idx * 50}ms`,
               }}
             >
-              <div className="flex items-center gap-3 mb-4">
-                <span className="text-2xl">{emoji}</span>
-                <h4 className="font-medium text-foreground capitalize text-lg">{concern}</h4>
+              <div className="flex items-start justify-between mb-3">
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl">{emoji}</span>
+                  <h4 className="font-medium text-foreground capitalize text-lg">{concern}</h4>
+                </div>
+                {confidence !== undefined && (
+                  <span className="text-xs font-medium text-muted-foreground">
+                    {confidence}%
+                  </span>
+                )}
               </div>
+              
+              {severity && (
+                <div className="mb-3">
+                  <span className={`inline-block px-2 py-1 rounded-md text-xs font-medium border ${severityColors[severity]}`}>
+                    {severity.charAt(0).toUpperCase() + severity.slice(1)}
+                  </span>
+                </div>
+              )}
+              
               <div className="flex flex-wrap gap-2">
                 {ingredients.map((ingredient: string) => (
-                  <span
+                  <Link
                     key={ingredient}
-                    className="inline-block rounded-full bg-primary/15 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/25 transition-all hover:scale-105 transition-smooth cursor-default"
+                    href={`/ingredients/${ingredientToSlug(ingredient)}`}
+                    className="inline-block rounded-full bg-primary/15 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/25 transition-all hover:scale-105 transition-smooth cursor-pointer hover:shadow-md hover:shadow-primary/20"
                   >
                     {ingredient}
-                  </span>
+                  </Link>
                 ))}
               </div>
             </div>

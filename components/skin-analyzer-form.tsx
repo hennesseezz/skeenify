@@ -3,7 +3,8 @@
 import type React from "react"
 
 import { useState } from "react"
-import { analyzeUserInput, checkConflicts, knowledgeBase } from "@/lib/skin-analyzer"
+import { analyzeUserInput, checkConflicts, knowledgeBase, generateAnalysisSummary } from "@/lib/nlp-engine"
+import ExamplePrompts from "@/components/example-prompts"
 
 interface FormProps {
   onAnalysis: (data: any) => void
@@ -24,7 +25,9 @@ export default function SkinAnalyzerForm({ onAnalysis, isAnalyzing }: FormProps)
       return
     }
 
-    const { skinType, concerns } = analyzeUserInput(input)
+    const analysis = analyzeUserInput(input)
+    const { skinType, concerns, skinTypeConfidence, concernConfidences, severityIndicators } = analysis
+    
     const allIngredients: string[] = []
 
     concerns.forEach((concern: string) => {
@@ -32,6 +35,7 @@ export default function SkinAnalyzerForm({ onAnalysis, isAnalyzing }: FormProps)
     })
 
     const warnings = checkConflicts(allIngredients)
+    const summary = generateAnalysisSummary(analysis)
 
     onAnalysis({
       skinType,
@@ -39,6 +43,10 @@ export default function SkinAnalyzerForm({ onAnalysis, isAnalyzing }: FormProps)
       allIngredients: [...new Set(allIngredients)],
       warnings,
       userInput: input,
+      skinTypeConfidence,
+      concernConfidences,
+      severityIndicators,
+      summary,
     })
   }
 
@@ -62,13 +70,7 @@ export default function SkinAnalyzerForm({ onAnalysis, isAnalyzing }: FormProps)
           </div>
         </div>
 
-        <div className="rounded-lg bg-gradient-to-r from-primary/10 via-accent/5 to-primary/10 px-4 py-3 backdrop-blur-sm">
-          <p className="text-sm text-foreground/80">
-            <span className="font-semibold text-accent">Pro Tip:</span> Mention your skin type
-            (oily/dry/combination/sensitive) and any concerns (acne/aging/dark spots/redness/dryness) for better
-            results.
-          </p>
-        </div>
+        <ExamplePrompts onSelectExample={(example) => setInput(example)} />
 
         {error && (
           <div className="scale-in rounded-lg bg-destructive/10 border border-destructive/30 px-4 py-3 text-sm text-destructive/90">
